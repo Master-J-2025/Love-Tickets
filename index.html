@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Tickets 💙</title>
+
+<!-- Tipografías: serif elegante para títulos/números, sans limpia para texto -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fondo con textura sutil + parallax ligero -->
+  <div class="bg-decor" id="bgDecor" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+  </div>
+
+  <!-- Lienzo para el confeti discreto -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Lluvia de corazones (se activa al completar la colección) -->
+  <div class="heart-rain" id="heartRain" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <!-- ===================== HERO ===================== -->
+    <header class="hero">
+      <p class="hero-eyebrow">Una colección privada, hecha a mano</p>
+      <h1 class="hero-title">💙 Love Tickets</h1>
+      <p class="hero-subtitle">
+        Estos cupones representan pequeñas promesas hechas con amor.<br>
+        Puedes usarlos cuando quieras. Cada uno solo puede utilizarse una vez.
+      </p>
+
+      <!-- Estadísticas -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-value" id="statAvailable">20</span>
+          <span class="stat-label">Disponibles</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statUsed">0</span>
+          <span class="stat-label">Utilizados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statPercent">0%</span>
+          <span class="stat-label">Completado</span>
+        </div>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-caption" id="progressCaption">0 de 20 promesas cumplidas</span>
+      </div>
+    </header>
+
+    <!-- ===================== NAVEGACIÓN ===================== -->
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab-btn is-active" data-tab="available" role="tab" aria-selected="true">Disponibles</button>
+      <button class="tab-btn" data-tab="used" role="tab" aria-selected="false">Utilizados</button>
+      <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">Historial</button>
+      <button class="tab-btn" data-tab="profile" role="tab" aria-selected="false">Perfil</button>
+    </nav>
+
+    <!-- ===================== PANEL: DISPONIBLES ===================== -->
+    <main class="tab-panel is-active" id="panel-available">
+      <div class="ticket-grid" id="availableGrid"><!-- generado por JS --></div>
+      <p class="empty-state" id="availableEmpty" hidden>
+        Ya no quedan cupones disponibles… mira la pestaña <strong>Utilizados</strong> 💙
+      </p>
+    </main>
+
+    <!-- ===================== PANEL: UTILIZADOS ===================== -->
+    <section class="tab-panel" id="panel-used">
+      <div class="ticket-grid" id="usedGrid"><!-- generado por JS --></div>
+      <p class="empty-state" id="usedEmpty">
+        Todavía no has canjeado ningún cupón. Cuando lo hagas, aparecerá aquí para siempre 🤍
+      </p>
+    </section>
+
+    <!-- ===================== PANEL: HISTORIAL ===================== -->
+    <section class="tab-panel" id="panel-history">
+      <div class="history-list" id="historyList"><!-- generado por JS --></div>
+      <p class="empty-state" id="historyEmpty">
+        Aquí se irá guardando, con fecha y hora, cada promesa que vivamos.
+      </p>
+    </section>
+
+    <!-- ===================== PANEL: PERFIL ===================== -->
+    <section class="tab-panel" id="panel-profile">
+      <div class="profile-card glass">
+        <div class="profile-photo" id="profilePhoto">💙</div>
+        <h2 class="profile-name" id="profileName">Ella</h2>
+        <p class="profile-since" id="profileSince">Comenzó esta colección el —</p>
+
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <span class="profile-stat-value" id="profileUsedCount">0</span>
+            <span class="profile-stat-label">Cupones usados</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-value" id="profileLeftCount">20</span>
+            <span class="profile-stat-label">Por descubrir</span>
+          </div>
+        </div>
+
+        <p class="profile-note">Cada cupón que uses es una promesa que se vuelve recuerdo.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================== MODAL DE CONFIRMACIÓN ===================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-icon" id="modalIcon">🎟️</div>
+      <h3 class="modal-title" id="modalTitle">¿Seguro que deseas utilizar este cupón?</h3>
+      <p class="modal-text">Este cupón solo puede utilizarse una vez. Una vez canjeado, quedará guardado como un recuerdo cumplido.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel">Cancelar</button>
+        <button class="btn btn-primary" id="modalConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST (confirmación breve) ===================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Botón secreto: un pequeño corazón discreto en el pie de página -->
+  <footer class="app-footer">
+    <button class="secret-btn" id="secretBtn" title="✨" aria-label="Botón secreto">💙</button>
+    <p class="footer-note">hecho con amor, para ti</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

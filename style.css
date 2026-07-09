@@ -1,0 +1,715 @@
+/* =========================================================
+   LOVE TICKETS — Sistema de diseño
+   Paleta: crema, blanco, azul pastel, azul noche, dorado.
+   Estilo: elegante, minimalista, glassmorphism ligero.
+   ========================================================= */
+
+:root {
+  /* --- Color --- */
+  --color-cream:        #FAF6EF;
+  --color-cream-deep:    #F1EADB;
+  --color-white:         #FFFFFF;
+  --color-blue-pastel:   #C3D7EE;
+  --color-blue-pastel-2: #DCE9F8;
+  --color-blue-dark:     #16233F;
+  --color-blue-dark-2:   #223257;
+  --color-gold:          #C9A94E;
+  --color-gold-light:    #E7D8AA;
+  --color-text:          #22314A;
+  --color-text-soft:     #62728A;
+  --color-success:       #4C8567;
+
+  /* --- Tipografía --- */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+
+  /* --- Espaciado y forma --- */
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 10px;
+  --shadow-soft: 0 10px 40px rgba(22, 35, 63, 0.08);
+  --shadow-deep: 0 20px 60px rgba(22, 35, 63, 0.14);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 15% 8%, var(--color-blue-pastel-2) 0%, transparent 45%),
+    radial-gradient(circle at 85% 92%, var(--color-cream-deep) 0%, transparent 50%),
+    var(--color-cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+:focus-visible { outline: 2px solid var(--color-blue-dark); outline-offset: 3px; border-radius: 6px; }
+
+/* =========================================================
+   FONDO DECORATIVO (parallax muy ligero)
+   ========================================================= */
+.bg-decor { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  transition: transform 0.2s ease-out;
+}
+.blob-1 { width: 420px; height: 420px; top: -120px; left: -100px; background: var(--color-blue-pastel); }
+.blob-2 { width: 380px; height: 380px; bottom: -140px; right: -120px; background: var(--color-gold-light); opacity: 0.25; }
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 24px 40px;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero { text-align: center; margin-bottom: 48px; }
+
+.hero-eyebrow {
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  color: var(--color-blue-dark);
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+  animation: fadeUp 0.9s var(--ease) both;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-soft);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+  animation: fadeUp 0.9s var(--ease) 0.1s both;
+}
+
+/* --- Stats --- */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  animation: fadeUp 0.9s var(--ease) 0.2s both;
+}
+
+.stat-card {
+  min-width: 140px;
+  padding: 22px 28px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-deep); }
+
+.stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--color-blue-dark);
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+  margin-top: 4px;
+}
+
+/* --- Progreso --- */
+.progress-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  animation: fadeUp 0.9s var(--ease) 0.3s both;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 20px;
+  background: rgba(22, 35, 63, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--color-blue-pastel), var(--color-gold));
+  transition: width 1.1s var(--ease);
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.6) 50%, transparent 70%);
+  animation: shimmer 2.6s ease-in-out infinite;
+}
+
+.progress-caption {
+  display: block;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--color-text-soft);
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   NAVEGACIÓN POR PESTAÑAS
+   ========================================================= */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+  transition: all 0.3s var(--ease);
+}
+
+.tab-btn:hover { color: var(--color-blue-dark); background: rgba(22, 35, 63, 0.05); }
+
+.tab-btn.is-active {
+  background: var(--color-blue-dark);
+  color: var(--color-cream);
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================================================
+   PANELES
+   ========================================================= */
+.tab-panel { display: none; animation: fadeIn 0.5s var(--ease) both; }
+.tab-panel.is-active { display: block; }
+
+.empty-state {
+  text-align: center;
+  color: var(--color-text-soft);
+  font-size: 15px;
+  padding: 60px 20px;
+  font-weight: 300;
+}
+.empty-state[hidden] { display: none; }
+
+/* =========================================================
+   GRID DE TICKETS
+   ========================================================= */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+/* =========================================================
+   TICKET — el elemento signature: un boleto VIP real,
+   con muesca perforada y talón lateral numerado.
+   ========================================================= */
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 66px;
+  min-height: 168px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  animation: cardIn 0.6s var(--ease) both;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.ticket:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-deep);
+}
+
+/* Cuerpo principal del boleto */
+.ticket-body {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.ticket-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.ticket-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-blue-dark);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.ticket-desc {
+  font-size: 13.5px;
+  color: var(--color-text-soft);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* Talón lateral con el número rotado, como un boleto real */
+.ticket-stub {
+  position: relative;
+  background: var(--color-blue-dark);
+  color: var(--color-gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket-stub-number {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  transform: rotate(-90deg);
+  white-space: nowrap;
+}
+
+/* Línea punteada + muescas perforadas entre cuerpo y talón */
+.ticket::before,
+.ticket::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--color-cream);
+  border-radius: 50%;
+  right: 58px;
+  z-index: 2;
+  box-shadow: inset 0 0 0 1px rgba(22,35,63,0.06);
+}
+.ticket::before { top: -9px; }
+.ticket::after { bottom: -9px; }
+
+.ticket-perf-line {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  right: 66px;
+  width: 0;
+  border-left: 1.5px dashed rgba(22, 35, 63, 0.18);
+}
+
+.ticket-btn {
+  align-self: flex-start;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: var(--color-blue-dark);
+  color: var(--color-cream);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  box-shadow: 0 6px 18px rgba(22,35,63,0.18);
+}
+
+.ticket-btn:hover { background: var(--color-gold); transform: translateY(-2px); color: var(--color-blue-dark); }
+.ticket-btn:active { transform: translateY(0); }
+
+/* --- Estado: ticket utilizado --- */
+.ticket.is-used {
+  background: rgba(240, 238, 230, 0.75);
+}
+.ticket.is-used .ticket-stub {
+  background: var(--color-gold);
+  color: var(--color-blue-dark);
+}
+.ticket.is-used .ticket-name,
+.ticket.is-used .ticket-desc { color: var(--color-text-soft); }
+
+.ticket-used-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-success);
+}
+
+.ticket-used-meta {
+  font-size: 11.5px;
+  color: var(--color-text-soft);
+  margin-top: 2px;
+}
+
+/* --- Ticket especial oculto (#21) --- */
+.ticket.is-legendary {
+  grid-template-columns: 1fr 66px;
+  background: linear-gradient(135deg, rgba(22,35,63,0.94), rgba(34,50,87,0.94));
+  color: var(--color-cream);
+  border: 1px solid var(--color-gold);
+}
+.ticket.is-legendary .ticket-name { color: var(--color-gold-light); }
+.ticket.is-legendary .ticket-desc { color: rgba(250, 246, 239, 0.75); font-style: normal; }
+.ticket.is-legendary .ticket-stub { background: var(--color-gold); color: var(--color-blue-dark); }
+
+/* =========================================================
+   HISTORIAL
+   ========================================================= */
+.history-list { display: flex; flex-direction: column; gap: 10px; }
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: var(--shadow-soft);
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+.history-icon { font-size: 22px; }
+.history-info { flex: 1; }
+.history-name { font-weight: 500; font-size: 14.5px; color: var(--color-blue-dark); }
+.history-datetime { font-size: 12px; color: var(--color-text-soft); margin-top: 2px; }
+
+/* =========================================================
+   PERFIL
+   ========================================================= */
+.profile-card {
+  max-width: 380px;
+  margin: 20px auto 0;
+  padding: 40px 32px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.profile-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  background: linear-gradient(135deg, var(--color-blue-pastel), var(--color-blue-pastel-2));
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-blue-dark);
+}
+
+.profile-since {
+  font-size: 13px;
+  color: var(--color-text-soft);
+  margin-top: 6px;
+  margin-bottom: 24px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 22px;
+}
+
+.profile-stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+.profile-stat-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+  margin-top: 2px;
+}
+
+.profile-note {
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   MODAL DE CONFIRMACIÓN
+   ========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 35, 63, 0.35);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+  padding: 20px;
+}
+
+.modal-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+.modal-card {
+  max-width: 380px;
+  width: 100%;
+  padding: 36px 30px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-deep);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.4s var(--ease);
+}
+
+.modal-overlay.is-open .modal-card { transform: translateY(0) scale(1); }
+
+.modal-icon { font-size: 34px; margin-bottom: 12px; }
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--color-blue-dark);
+  margin-bottom: 10px;
+}
+
+.modal-text {
+  font-size: 13.5px;
+  color: var(--color-text-soft);
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+.modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+.btn {
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.btn-ghost {
+  background: rgba(22,35,63,0.06);
+  color: var(--color-text-soft);
+}
+.btn-ghost:hover { background: rgba(22,35,63,0.1); }
+
+.btn-primary {
+  background: var(--color-blue-dark);
+  color: var(--color-cream);
+  box-shadow: 0 8px 20px rgba(22,35,63,0.2);
+}
+.btn-primary:hover { background: var(--color-gold); color: var(--color-blue-dark); transform: translateY(-2px); }
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--color-blue-dark);
+  color: var(--color-cream);
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  box-shadow: var(--shadow-deep);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s var(--ease);
+  z-index: 60;
+}
+.toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* =========================================================
+   CANVAS DE CONFETI
+   ========================================================= */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* =========================================================
+   LLUVIA DE CORAZONES
+   ========================================================= */
+.heart-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+.heart-rain.is-active { display: block; }
+
+.heart-particle {
+  position: absolute;
+  top: -40px;
+  font-size: 22px;
+  opacity: 0.85;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* =========================================================
+   FOOTER + BOTÓN SECRETO
+   ========================================================= */
+.app-footer {
+  text-align: center;
+  padding: 30px 20px 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.secret-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 14px;
+  opacity: 0.35;
+  transition: all 0.4s var(--ease);
+}
+.secret-btn:hover { opacity: 1; transform: scale(1.15) rotate(-8deg); }
+
+.footer-note {
+  font-size: 11.5px;
+  color: var(--color-text-soft);
+  margin-top: 8px;
+  letter-spacing: 0.03em;
+}
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-60%); }
+  100% { transform: translateX(160%); }
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(20deg); opacity: 0.15; }
+}
+
+/* Salida de un ticket cuando se canjea, antes de reubicarse */
+@keyframes ticketRedeemPulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(201,169,78,0.18); }
+  100% { transform: scale(1); }
+}
+.ticket.is-redeeming { animation: ticketRedeemPulse 0.7s var(--ease); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 640px) {
+  .app { padding: 44px 16px 24px; }
+  .hero-title { font-size: 2.2rem; }
+  .stats-row { gap: 10px; }
+  .stat-card { min-width: 104px; padding: 16px 14px; }
+  .ticket-grid { grid-template-columns: 1fr; }
+  .tabs { gap: 4px; }
+  .tab-btn { padding: 8px 14px; font-size: 12.5px; }
+}
+
+/* Respeto a la preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
